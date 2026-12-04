@@ -1,0 +1,115 @@
+/* Café Brief · 腾讯风格工作台设计令牌（参考 TDesign / 腾讯文档 / 腾讯云控制台）
+   1. 移除 1.1 MB 外部字体阻塞，全站使用系统无衬线字体，首屏零字体请求瞬时渲染
+   2. 界面采用轻导航轨 + 咖啡摄影台环境光 + 腾讯蓝主色
+   3. data-roast="1..5" 作用于海报色板与低透明度摄影台光晕，不染黑整个界面 */
+
+:root {
+  /* 字体：系统原生无衬线，加载耗时 0ms */
+  --font-ui: "PingFang SC", "HarmonyOS Sans SC", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-display: "PingFang SC", "HarmonyOS Sans SC", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, sans-serif;
+
+  /* 腾讯风格色彩体系 */
+  --bg-app: #F2F5FA;
+  --bg-surface: #FFFFFF;
+  --bg-subtle: #F7F9FC;
+  --bg-hover: #EDF3FD;
+  --bg-input: #F8FAFD;
+  --bg-input-focus: #FFFFFF;
+
+  --border: #DEE5EF;
+  --border-strong: #C5D0DF;
+
+  --brand: #0052D9;
+  --brand-hover: #003CAB;
+  --brand-active: #002F87;
+  --brand-soft: #EAF2FF;
+  --brand-soft-border: #B7CFFF;
+
+  --text-1: #182638;
+  --text-2: #455568;
+  --text-3: #4D5D70;
+  --on-brand: #FFFFFF;
+
+  --ok: #00A870;
+  --ok-bg: #E8F8F2;
+  --ok-border: #A8E5CF;
+  --warn: #ED7B2F;
+  --warn-bg: #FFF3E8;
+  --warn-border: #FCD5B5;
+  --err: #D54941;
+  --err-bg: #FDECEE;
+  --err-border: #F7C2BF;
+
+  --coffee: #96643E; --coffee-soft: #F2E5D5; --amber: #B67B35;
+
+  /* 字号：只有 5 级。辅助 12 · 标签 13 · 正文与按钮 14 · 面板标题 16 · 页面主标题 22；不用小于 12px 的字。 */
+  --fs-12: 12px;
+  --fs-13: 13px;
+  --fs-14: 14px;
+  --fs-16: 16px;
+  --fs-22: 22px;
+
+  /* 间距（4px 基数） */
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 20px;
+  --s-6: 24px;
+
+  /* 圆角 */
+  --r-sm: 6px;
+  --r-md: 8px;
+  --r-lg: 12px;
+  --r-xl: 16px;
+  --r-pill: 999px;
+
+  /* 阴影 */
+  --shadow-card: 0 1px 2px rgba(27,44,70,.05), 0 10px 32px rgba(31,49,77,.07);
+  --shadow-pop: 0 12px 36px rgba(24,43,70,.16);
+
+  /* 动效 */
+  --t-fast: 120ms;
+  --t-base: 180ms;
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  /* 布局尺寸 */
+  --sidebar-w: 76px;
+  --topbar-h: 56px;
+}
+
+/* 画布海报烘焙色调（1=浅烘 ~ 5=深烘），仅影响画布渲染色板 */
+[data-roast="1"] { --plate-wall: #EFDCBE; --plate-floor: #D9BC8D; --plate-ink: #2A1407; }
+[data-roast="2"] { --plate-wall: #D59A58; --plate-floor: #B4763A; --plate-ink: #1C0C03; }
+[data-roast="3"] { --plate-wall: #94511F; --plate-floor: #6B350F; --plate-ink: #FFF5E6; }
+[data-roast="4"] { --plate-wall: #5E3013; --plate-floor: #3B1C09; --plate-ink: #FFF5E6; }
+[data-roast="5"] { --plate-wall: #2C170C; --plate-floor: #150904; --plate-ink: #FFF3E2; }
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --t-fast: 1ms; --t-base: 1ms; }
+}
+
+/* 摄影台环境光，不参与导出绘制 */
+html[data-roast="1"] { --stage-glow: rgba(225,191,143,.36); }
+html[data-roast="2"] { --stage-glow: rgba(209,160,94,.33); }
+html[data-roast="3"] { --stage-glow: rgba(168,108,54,.30); }
+html[data-roast="4"] { --stage-glow: rgba(127,76,41,.27); }
+html[data-roast="5"] { --stage-glow: rgba(92,51,31,.24); }
+
+/* Real photographic surfaces with restrained directional light. */
+html,html[data-scene="seam"] {
+ --scene-light: linear-gradient(155deg,rgba(255,255,255,.16),transparent 65%);
+ --scene-surface: url('assets/scene-seam.webp');
+}
+html[data-scene="wood"] {
+ --scene-light: linear-gradient(120deg,rgba(255,226,178,.12),transparent 65%);
+ --scene-surface: url('assets/scene-wood.webp');
+}
+html[data-scene="stone"] {
+ --scene-light: linear-gradient(132deg,rgba(255,255,255,.12),transparent 60%);
+ --scene-surface: url('assets/scene-stone.webp');
+}
+html[data-scene="window"] {
+ --scene-light: linear-gradient(122deg,rgba(255,246,223,.10),transparent 65%);
+ --scene-surface: url('assets/scene-window.webp');
+}
